@@ -1,7 +1,7 @@
 
 # Hi, I'm Nainshi Gupta 👋
 
-### Software Developer | PHP | JavaScript | Java | SQL
+### Software Developer | Java | PHP | Python | SQL
 
 I'm a Software Developer with hands-on experience in building and customizing web applications and plugins using PHP, JavaScript, SQL, WordPress, and WooCommerce.
 
@@ -101,7 +101,14 @@ I'm a Software Developer with hands-on experience in building and customizing we
 - Backend Development
 - Artificial Intelligence & Machine Learning
 - System Design
+  
+---
 
+## 🏆 Coding Profiles
+
+- **LeetCode:** [Nainshi Gupta](https://leetcode.com/u/Nainshi811/)
+- **HackerRank:** [Nainshi Gupta](https://www.hackerrank.com/profile/nainshigupta68)
+  
 ---
 
 ## 🤝 Connect With Me

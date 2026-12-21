@@ -14,8 +14,9 @@
 [![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/Nainshi811/)
 [![HackerRank](https://img.shields.io/badge/HackerRank-00EA64?style=for-the-badge&logo=hackerrank&logoColor=black)](https://www.hackerrank.com/profile/nainshigupta68)
 
-![Profile Views](https://komarev.com/ghpvc/?username=Nainshi81&label=Profile%20Views&color=8B5CF6&style=flat-square)
-![Open to Work](https://img.shields.io/badge/Open%20to%20Work-Software%20Developer-brightgreen?style=flat-square)
+<picture>
+  <img alt="Open to Work" src="https://img.shields.io/badge/Open%20to%20Work-Software%20Developer-brightgreen?style=flat-square">
+</picture>
 
 </div>
 

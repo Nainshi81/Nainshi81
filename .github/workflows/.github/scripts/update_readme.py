@@ -13,7 +13,7 @@ import requests
 USER = os.environ.get("GH_USER", "Nainshi81")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 README = os.environ.get("README_PATH", "README.md")
-MAX_CARDS = int(os.environ.get("MAX_CARDS", "9"))
+MAX_CARDS = int(os.environ.get("MAX_CARDS", "12"))
 COLUMNS = 3
 
 # Repos never shown (profile repo is always skipped). Comma separated env var.
@@ -81,18 +81,50 @@ def i_committed(repo):
     return False
 
 
+FEATURED = [x.strip() for x in os.environ.get(
+    "FEATURED_REPOS", "Currency-converter,Midnight,Bank-Management-System").split(",") if x.strip()]
+
+
+def featured_repos():
+    """Repos you always want shown (your previous projects), fork rules ignored."""
+    out = []
+    for name in FEATURED:
+        full = name if "/" in name else f"{USER}/{name}"
+        try:
+            out.append(get(f"/repos/{full}"))
+            print(f"[featured] added {full}")
+        except requests.HTTPError:
+            print(f"[featured] NOT FOUND (check spelling / private?): {full}")
+    return out
+
+
 def pick_projects():
-    picked = []
+    picked, seen = [], set()
+
+    def add(repo, why):
+        if repo["full_name"].lower() not in seen:
+            seen.add(repo["full_name"].lower())
+            picked.append(repo)
+            print(f"[add] {repo['full_name']} ({why})")
+
+    for repo in featured_repos():
+        add(repo, "featured")
+    auto = []
     for repo in my_repos():
         name = repo["name"].lower()
         if name in EXCLUDE or repo["archived"] or repo["private"]:
+            print(f"[skip] {repo['name']} (excluded/archived/private)")
             continue
         if HIDE_TOPIC in repo.get("topics", []):
+            print(f"[skip] {repo['name']} (no-showcase topic)")
             continue
         if repo["fork"] and not i_committed(repo):
+            print(f"[skip] {repo['name']} (fork without my real commit)")
             continue
-        picked.append(repo)
-    picked.sort(key=lambda r: r["pushed_at"], reverse=True)
+        auto.append(repo)
+    auto.sort(key=lambda r: r["pushed_at"], reverse=True)
+    for repo in auto:
+        add(repo, "auto")
     return picked[:MAX_CARDS]
 
 
